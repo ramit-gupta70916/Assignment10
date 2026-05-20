@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include('partials/navbar') %>
+
+<h1>Student List</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Marks</th>
+        <th>Actions</th>
+    </tr>
+
+    <% students.forEach(student => { %>
+
+    <tr>
+        <td><%= student.id %></td>
+        <td><%= student.name %></td>
+        <td><%= student.course %></td>
+        <td><%= student.marks %></td>
+
+        <td>
+            <a href="/students/edit/<%= student.id %>">Edit</a>
+
+            <a href="/students/delete/<%= student.id %>">Delete</a>
+        </td>
+    </tr>
+
+    <% }) %>
+
+</table>
+
+</body>
+</html>
